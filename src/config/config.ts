@@ -7,8 +7,8 @@ const databaseConfig: TypeOrmModuleOptions = {
   username: 'root',
   password: '',
   database: 'test',
-  entities: ['src/modules/**/**/*.entity{.ts,.js}'],
-  migrations: ['src/migrations/*{.ts,.js}'],
+  entities: ['dist/entities/**/*.entity{.ts,.js}'],
+  migrations: ['dist/migrations/*{.ts,.js}'],
   synchronize: true,
 };
 

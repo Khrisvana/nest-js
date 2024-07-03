@@ -1,6 +1,7 @@
-import { Controller, Get } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post } from '@nestjs/common';
 import { TasksService } from './tasks.service';
-import { Task } from './entities/task.entity';
+import { Task } from '../../entities/task/task.entity';
+import { CreateTaskDto, UpdateTaskDto } from './dto/task.dto';
 
 @Controller('tasks')
 export class TasksController {
@@ -9,5 +10,15 @@ export class TasksController {
   @Get()
   list(): Promise<Task[]> {
     return this.taskService.findAll();
+  }
+
+  @Post()
+  create(@Body() dto: CreateTaskDto) {
+    return this.taskService.create(dto);
+  }
+
+  @Patch(':id')
+  update(@Param('id') id: number, @Body() dto: UpdateTaskDto) {
+    return this.taskService.update(id, dto);
   }
 }

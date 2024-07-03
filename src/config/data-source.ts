@@ -7,7 +7,7 @@ export const AppDataSource = new DataSource({
   username: 'root',
   password: '',
   database: 'test',
-  entities: ['src/modules/**/**/*.entity{.ts,.js}'],
-  migrations: ['src/migrations/*{.ts,.js}'],
+  entities: ['dist/modules/**/**/*.entity{.ts,.js}'],
+  migrations: ['dist/migrations/*{.ts,.js}'],
   synchronize: true,
 });
