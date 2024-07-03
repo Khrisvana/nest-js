@@ -1,4 +1,4 @@
-import { IsNotNullOrEmpty } from '@app/validators/is-not-null-or-empty';
+import { PartialType } from '@nestjs/mapped-types';
 import { IsString, IsNotEmpty, IsBoolean } from 'class-validator';
 
 export class CreateTaskDto {
@@ -10,10 +10,6 @@ export class CreateTaskDto {
   is_finished: boolean;
 }
 
-export class UpdateTaskDto {
-  @IsNotNullOrEmpty()
-  name: string;
-
-  @IsBoolean()
-  is_finished: boolean;
-}
+export class UpdateTaskDto extends PartialType(CreateTaskDto, {
+  skipNullProperties: false,
+}) {}
