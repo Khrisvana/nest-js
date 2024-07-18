@@ -11,6 +11,9 @@ async function bootstrap() {
       forbidNonWhitelisted: true,
     }),
   );
-  await app.listen(8000);
+  // Expose to local net make sure check IP
+  await app.listen(8000, '0.0.0.0');
+
+  // await app.listen(8000);
 }
 bootstrap();
