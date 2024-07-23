@@ -1,27 +1,24 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { TasksModule } from './modules/tasks/tasks.module';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { databaseConfig } from './config/config';
-import { DataSource } from 'typeorm';
-import { ChatGateway } from './chat/chat.gateway';
+import { ChatModule } from './modules/chats/chat.module';
 import { ThrottlerModule } from '@nestjs/throttler';
+import { MongooseModule } from '@nestjs/mongoose';
+import { UsersModule } from './modules/users/users.module';
 
 @Module({
   imports: [
-    TasksModule,
-    TypeOrmModule.forRoot(databaseConfig),
     ThrottlerModule.forRoot([
       {
         ttl: 60000,
         limit: 10,
       },
     ]),
+    MongooseModule.forRoot('mongodb://0.0.0.0:27017/chat_app'),
+    ChatModule,
+    UsersModule,
   ],
   controllers: [AppController],
-  providers: [AppService, ChatGateway],
+  providers: [AppService],
 })
-export class AppModule {
-  constructor(private dataSource: DataSource) {}
-}
+export class AppModule {}
