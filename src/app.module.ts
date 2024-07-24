@@ -4,7 +4,8 @@ import { AppService } from './app.service';
 import { ChatModule } from './modules/chats/chat.module';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { MongooseModule } from '@nestjs/mongoose';
-import { UsersModule } from './modules/users/users.module';
+// import { UsersModule } from './modules/users/users.module';
+import { AuthModule } from './modules/auth/auth.module';
 
 @Module({
   imports: [
@@ -14,9 +15,11 @@ import { UsersModule } from './modules/users/users.module';
         limit: 10,
       },
     ]),
-    MongooseModule.forRoot('mongodb://0.0.0.0:27017/chat_app'),
+    MongooseModule.forRoot('mongodb://0.0.0.0:27017/chat_app', {
+      autoIndex: true,
+    }),
     ChatModule,
-    UsersModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],

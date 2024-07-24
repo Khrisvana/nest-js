@@ -6,7 +6,7 @@ import { LoginUserDto, RegisterUserDto } from './dto/user.dto';
 import bcrypt from 'bcrypt';
 
 @Injectable()
-export class UsersService {
+export class UserService {
   constructor(
     @InjectModel(User.name)
     private UserModel: Model<User>,
@@ -26,7 +26,7 @@ export class UsersService {
 
     const match = await bcrypt.compare(dto.password, user.password);
     if (!match) {
-      throw new NotFoundException('Wrong email or password.');
+      throw new NotFoundException('Wrong username or password.');
     }
 
     // Temporary
