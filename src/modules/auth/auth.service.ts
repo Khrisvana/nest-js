@@ -14,20 +14,21 @@ export class AuthService {
   ) {}
 
   async validateUser(username: string, password: string): Promise<any> {
-    const user = await this.userModel
-      .findOne({ username })
-      .select('+password')
-      .exec();
+    const user = await this.userModel.findOne({ username }).select('+password');
 
     if (user && (await bcrypt.compare(password, user.password))) {
-      const { password: _, ...result } = user;
-      return result;
+      return user;
     }
     return null;
   }
 
   async login(user: any) {
-    const payload = { username: user.username, sub: user._id };
+    const payload = {
+      id: user._id,
+      username: user.username,
+      email: user.email,
+    };
+
     return {
       access_token: this.jwtService.sign(payload),
     };
