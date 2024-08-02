@@ -10,8 +10,9 @@ import {
 import { Server, Socket } from 'socket.io';
 import { WsThrottlerGuard } from './guards/throttler.guard';
 import { ThrottlerExceptionFilter } from './filters/throttle.filter';
+import { WsJwtAuthGuard } from './guards/ws-jwt.guard';
 
-@UseGuards(WsThrottlerGuard)
+@UseGuards(WsJwtAuthGuard, WsThrottlerGuard)
 @WebSocketGateway({ cors: true })
 @UseFilters(new ThrottlerExceptionFilter())
 export class ChatGateway {
