@@ -25,7 +25,7 @@ export class WsJwtAuthGuard implements CanActivate {
       const decoded = this.jwtService.verify(authToken, {
         secret: 'SUPER_SECRET_CODE',
       });
-      client.user = decoded;
+      client.data.user = decoded;
       return true;
     } catch (err) {
       throw new UnauthorizedException('Invalid token');

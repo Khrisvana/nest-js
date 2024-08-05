@@ -25,8 +25,8 @@ export class AuthService {
   async login(user: any) {
     const payload = {
       id: user._id,
-      username: user.username,
       email: user.email,
+      name: user.name,
     };
 
     return {

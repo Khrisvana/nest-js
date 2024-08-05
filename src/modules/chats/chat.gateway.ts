@@ -25,28 +25,35 @@ export class ChatGateway {
     @MessageBody() message: string,
     @ConnectedSocket() client: Socket,
   ): void {
+    const user = client.data.user;
+
     this.server.emit('message', {
       client: client.id,
       type: 'message',
       message,
+      user,
     });
   }
 
   @SubscribeMessage('client-connect')
   handleConnect(@ConnectedSocket() client: Socket): void {
+    const user = client.data.user;
+
     this.server.emit('message', {
       client: null,
       type: 'info',
-      message: `User ${client.id} has been connected`,
+      message: `${user.name} has been connected`,
     });
   }
 
   @SubscribeMessage('disconnect')
   handleDisconnect(@ConnectedSocket() client: Socket): void {
+    const user = client.data.user;
+
     this.server.emit('message', {
       client: null,
       type: 'info',
-      message: `User ${client.id} has been disconnected`,
+      message: `${user.name} has been disconnected`,
     });
   }
 }
