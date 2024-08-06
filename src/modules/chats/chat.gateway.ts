@@ -48,12 +48,12 @@ export class ChatGateway {
 
   @SubscribeMessage('disconnect')
   handleDisconnect(@ConnectedSocket() client: Socket): void {
-    const user = client.data.user;
+    // const user = client.data.user;
 
     this.server.emit('message', {
       client: null,
       type: 'info',
-      message: `${user.name} has been disconnected`,
+      message: `User has been disconnected`,
     });
   }
 }
