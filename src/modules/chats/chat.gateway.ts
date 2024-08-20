@@ -47,7 +47,7 @@ export class ChatGateway {
   }
 
   @SubscribeMessage('disconnect')
-  handleDisconnect(@ConnectedSocket() client: Socket): void {
+  handleDisconnect(): void {
     // const user = client.data.user;
 
     this.server.emit('message', {

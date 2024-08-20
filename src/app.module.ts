@@ -6,6 +6,7 @@ import { ThrottlerModule } from '@nestjs/throttler';
 import { MongooseModule } from '@nestjs/mongoose';
 // import { UsersModule } from './modules/users/users.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { AuthModule } from './modules/auth/auth.module';
     MongooseModule.forRoot('mongodb://0.0.0.0:27017/chat_app', {
       autoIndex: true,
     }),
+    ConfigModule.forRoot(),
     ChatModule,
     AuthModule,
   ],
