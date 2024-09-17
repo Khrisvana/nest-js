@@ -1,6 +1,5 @@
-import { UserService } from '@app/modules/users/user.service';
+import { UsersService } from '@app/modules/users/services/users.service';
 import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 
@@ -10,7 +9,7 @@ export class JwtRefreshStrategy extends PassportStrategy(
   'jwt-refresh',
 ) {
   constructor(
-    private userService: UserService,
+    private usersService: UsersService,
     // configService: ConfigService<EnvironmentVariables>,
   ) {
     super({
@@ -22,7 +21,7 @@ export class JwtRefreshStrategy extends PassportStrategy(
 
   async validate(payload: any) {
     // TODO
-    const authUser = await this.userService.detail(payload.id);
+    const authUser = await this.usersService.detail(payload.id);
     if (!authUser) {
       throw new UnauthorizedException();
     }

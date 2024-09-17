@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ChatGateway } from './chat.gateway';
 import { JwtModule } from '@nestjs/jwt';
+import { ChatsController } from './controllers/chats.controller';
 
 @Module({
   imports: [
@@ -9,7 +10,7 @@ import { JwtModule } from '@nestjs/jwt';
       signOptions: { expiresIn: '60m' },
     }),
   ],
-  controllers: [],
+  controllers: [ChatsController],
   providers: [ChatGateway],
 })
 export class ChatModule {}

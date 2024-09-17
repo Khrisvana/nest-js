@@ -12,8 +12,8 @@ async function bootstrap() {
     }),
   );
   // Expose to local net make sure check IP
-  await app.listen(8000, '0.0.0.0');
+  // await app.listen(8000, '0.0.0.0');
 
-  // await app.listen(8000);
+  await app.listen(8000);
 }
 bootstrap();
