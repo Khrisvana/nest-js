@@ -1,4 +1,4 @@
-import { BaseResponseDto, PaginationMetaDto } from '@app/global/dto';
+import { PaginationMetaDto } from '@app/global/dto';
 import { User } from '@app/schemas/user/user.schema';
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
@@ -8,7 +8,9 @@ import { Model } from 'mongoose';
 export class UsersService {
   constructor(@InjectModel(User.name) private userModel: Model<User>) {}
 
-  async list(queries: any): Promise<BaseResponseDto<User[]>> {
+  async list(
+    queries: any,
+  ): Promise<{ result: User[]; meta: PaginationMetaDto }> {
     const { search, limit = 10, page = 1 } = queries;
 
     const filters = {};
@@ -30,7 +32,7 @@ export class UsersService {
     const meta = new PaginationMetaDto(page, limit, totalItems);
 
     // Return response with data and meta
-    return new BaseResponseDto(result, meta);
+    return { result, meta };
   }
 
   async detail(id: string): Promise<User> {

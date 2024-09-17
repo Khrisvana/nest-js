@@ -9,6 +9,7 @@ export class UsersController {
 
   @Get()
   async list(@Query() query: BaseQueryDto): Promise<BaseResponseDto<User[]>> {
-    return this.usersService.list(query);
+    const { result, meta } = await this.usersService.list(query);
+    return new BaseResponseDto(result, meta);
   }
 }

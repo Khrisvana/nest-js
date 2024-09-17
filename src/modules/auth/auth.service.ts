@@ -5,7 +5,6 @@ import { Model } from 'mongoose';
 import * as bcrypt from 'bcrypt';
 import { User } from '@app/schemas/user/user.schema';
 import { RegisterUserDto } from '../users/dto/user.dto';
-import { BaseResponseDto } from '@app/global/dto';
 
 @Injectable()
 export class AuthService {
@@ -23,20 +22,20 @@ export class AuthService {
     return null;
   }
 
-  async login(user: any): Promise<BaseResponseDto<{ access_token: string }>> {
+  async login(user: any) {
     const payload = {
       id: user._id,
       email: user.email,
       name: user.name,
     };
 
-    return new BaseResponseDto({
+    return {
       access_token: this.jwtService.sign(payload),
-    });
+    };
   }
 
-  async register(dto: RegisterUserDto): Promise<BaseResponseDto<User>> {
+  async register(dto: RegisterUserDto): Promise<User> {
     const newUser = new this.userModel(dto);
-    return new BaseResponseDto(await newUser.save());
+    return await newUser.save();
   }
 }
