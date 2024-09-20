@@ -10,7 +10,7 @@ import { AuthService } from './auth.service';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { RegisterUserDto } from '../users/dto/user.dto';
 import { AuthGuard } from '@nestjs/passport';
-import { BaseResponseDto } from '@app/global/dto';
+import { BaseResponseDto } from '@app/global/base.dto';
 
 @Controller('auth')
 export class AuthController {

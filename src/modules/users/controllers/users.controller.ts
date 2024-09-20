@@ -1,7 +1,7 @@
 import { User } from '@app/schemas/user/user.schema';
 import { Controller, Get, Query } from '@nestjs/common';
 import { UsersService } from '../services/users.service';
-import { BaseQueryDto, BaseResponseDto } from '@app/global/dto';
+import { BaseQueryDto, BaseResponseDto } from '@app/global/base.dto';
 
 @Controller('users')
 export class UsersController {
