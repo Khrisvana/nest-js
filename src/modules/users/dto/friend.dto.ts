@@ -1,7 +1,7 @@
-import { IsNotEmpty, IsNumber, IsString } from 'class-validator';
+import { IsMongoId, IsNotEmpty, IsString } from 'class-validator';
 
 export class CreateFriendDto {
-  @IsNumber()
+  @IsMongoId()
   @IsNotEmpty()
   id: string;
 }

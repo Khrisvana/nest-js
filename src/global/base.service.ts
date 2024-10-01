@@ -14,15 +14,17 @@ export class BaseService<T> {
     const { limit = 10, page = 1, ...args } = queries;
 
     const filters = this.filter(args);
+    const skip = (page - 1) * limit;
 
     const totalItems = await this.model.countDocuments(filters).exec();
 
     const result = await this.model
       .find(filters)
-      .skip(page)
+      .skip(skip)
       .limit(Number(limit))
       .exec();
 
+    console.log(result);
     // Create pagination metadata
     const meta = new PaginationMetaDto(page, limit, totalItems);
 
@@ -35,12 +37,12 @@ export class BaseService<T> {
     return result;
   }
 
-  async create(dto: any): Promise<T> {
+  async create(dto: any, _options?: any): Promise<T> {
     const entity: any = new this.model(dto);
     return await entity.save();
   }
 
-  async update(id: string, updateDto: any, _user?: any): Promise<T> {
+  async update(id: string, updateDto: any, _options?: any): Promise<T> {
     const updatedEntity = await this.model
       .findByIdAndUpdate(id, updateDto, {
         new: true,

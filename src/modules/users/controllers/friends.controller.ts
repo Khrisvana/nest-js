@@ -34,7 +34,7 @@ export class FriendsController {
   @UseGuards(JwtAuthGuard)
   @Post()
   async create(@Req() req: Request, @Body() dto: CreateFriendDto) {
-    const result = await this.friendService.create(dto);
+    const result = await this.friendService.create(dto, req.user);
     return new BaseResponseDto(result);
   }
 
