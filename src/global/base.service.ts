@@ -10,21 +10,29 @@ export class BaseService<T> {
     return {};
   }
 
+  populate(_args: any): { [P in keyof T]?: any }[] {
+    return [];
+  }
+
   async list(queries: any): Promise<{ result: T[]; meta: PaginationMetaDto }> {
     const { limit = 10, page = 1, ...args } = queries;
 
     const filters = this.filter(args);
+    const populations: any[] = this.populate(args);
     const skip = (page - 1) * limit;
 
     const totalItems = await this.model.countDocuments(filters).exec();
 
-    const result = await this.model
-      .find(filters)
-      .skip(skip)
-      .limit(Number(limit))
-      .exec();
+    let query = this.model.find(filters).skip(skip).limit(Number(limit));
 
-    console.log(result);
+    if (populations.length > 0) {
+      populations.forEach((option: any) => {
+        query = query.populate(option);
+      });
+    }
+
+    const result = await query.exec();
+
     // Create pagination metadata
     const meta = new PaginationMetaDto(page, limit, totalItems);
 

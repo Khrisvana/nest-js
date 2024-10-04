@@ -2,7 +2,7 @@ import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document, Types } from 'mongoose';
 
 @Schema()
-export class ChatGroup extends Document {
+export class ChatRoom extends Document {
   @Prop({ required: true })
   name: string;
 
@@ -16,4 +16,4 @@ export class ChatGroup extends Document {
   updatedAt: Date;
 }
 
-export const ChatGroupSchema = SchemaFactory.createForClass(ChatGroup);
+export const ChatRoomSchema = SchemaFactory.createForClass(ChatRoom);
